@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sports Forecaster</title>
+    <meta name="description" content="Your teams across the NBA and NFL: next games with win chances, form, ratings and injuries, plus today's games and every forecaster." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="hub.css" />
+    <script src="hub.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="22" height="22" rx="6" fill="#c2410c" />
+            <path d="M5 16.5l4.2-4.6 3.4 2.8L19 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Sports Forecaster
+        </a>
+        <nav class="sport-switch" id="switch" aria-label="Sports"></nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <p class="intro muted">
+        Win chances, predicted scores, spreads and totals for every game, each sport from its own
+        forecaster. Follow your teams here; open a sport for everything else.
+      </p>
+
+      <section aria-labelledby="mine-title">
+        <div class="section-head">
+          <h2 id="mine-title">My teams</h2>
+          <div class="head-buttons">
+            <button type="button" class="button" id="share-teams" aria-controls="share" aria-expanded="false" hidden>Share</button>
+            <button type="button" class="button" id="edit-teams" aria-controls="picker" aria-expanded="false">Pick teams</button>
+          </div>
+        </div>
+        <div id="incoming" class="notice" role="status" hidden></div>
+        <div id="share" class="share" hidden></div>
+        <div id="picker" class="picker" hidden></div>
+        <div id="mine" class="fav-cards"></div>
+      </section>
+
+      <section aria-labelledby="today-title">
+        <h2 id="today-title">Today</h2>
+        <div id="today" class="today"></div>
+      </section>
+
+      <section aria-labelledby="leagues-title">
+        <h2 id="leagues-title">Around the leagues</h2>
+        <div id="leagues" class="cards"></div>
+      </section>
+    </main>
+
+    <footer class="footer muted small">
+      Statistics projects, not betting advice. Not affiliated with the NBA, NFL, MLB, their teams or
+      ESPN; team names and logos belong to their teams. Data: ESPN. Your teams are saved in this
+      browser only.
+    </footer>
+    <noscript><p class="main">This page needs JavaScript. The forecasters:
+      <a href="https://keepas3.github.io/NBA-Predictor/">NBA</a> ·
+      <a href="https://keepas3.github.io/NFL-Predictor/">NFL</a></p></noscript>
+  </body>
+</html>
