@@ -1,6 +1,8 @@
-# Sports Forecaster (hub)
+# My Hub
 
-The home page above the forecasters, served at https://keepas3.github.io/.
+A personal home page, served at https://keepas3.github.io/. Sports is its first section; the
+"Home ▾" menu in the top bar lists where it can go (the menu's groups are `MENU_GROUPS` in
+`hub.js`), and the moon or sun button beside it switches between light and dark.
 
 - **My teams.** Follow a team or two from each sport ("Pick teams"). Each gets a card with its
   record and standing, power rank and ratings, its rating through the season, the next game with
@@ -14,7 +16,7 @@ The home page above the forecasters, served at https://keepas3.github.io/.
   the address bar once read.
 - **Today.** Every sport's games today with the forecast, live scores from ESPN while they're on,
   and your teams' games starred.
-- **Sports menu and theme.** "Home ▾" in the top bar opens each sport's forecaster. The moon
+- **Menu and theme.** "Home ▾" in the top bar opens each sport's forecaster. The moon
   or sun button beside it switches between light and dark (it follows the system until you
   pick the other, and the choice is saved in this browser).
 - **Around the leagues.** A card per forecaster: the top five power ratings, how the locked
@@ -26,7 +28,7 @@ Each forecaster stays its own repository, pipeline and site:
 |---|---|---|
 | NBA | https://keepas3.github.io/NBA-Predictor/ | `Keepas3/NBA-Predictor` |
 | NFL | https://keepas3.github.io/NFL-Predictor/ | `Keepas3/NFL-Predictor` |
-| MLB | coming | |
+| MLB | https://keepas3.github.io/MLB-Predictor/ | `Keepas3/MLB-Predictor` |
 
 This page has no build step and no data of its own. `hub.js` reads the JSON each forecaster
 publishes, so every forecaster must keep publishing these files in the same shape:

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sports Forecaster</title>
-    <meta name="description" content="Your teams across the NBA and NFL: next games with win chances, form, ratings and injuries, plus today's games and every forecaster." />
+    <title>My Hub</title>
+    <meta name="description" content="A personal hub: the sports teams I follow, today's games and the NBA, NFL and MLB forecasters, with room for more." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <script>
       // The theme this browser picked (hub.js has the button), set before the page paints.
@@ -22,9 +22,12 @@
         <a class="brand" href="./">
           <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
             <rect x="1" y="1" width="22" height="22" rx="6" fill="#c2410c" />
-            <path d="M5 16.5l4.2-4.6 3.4 2.8L19 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="5.5" y="5.5" width="5.5" height="5.5" rx="1.2" fill="#fff" />
+            <rect x="13" y="5.5" width="5.5" height="5.5" rx="1.2" fill="#fff" />
+            <rect x="5.5" y="13" width="5.5" height="5.5" rx="1.2" fill="#fff" />
+            <rect x="13" y="13" width="5.5" height="5.5" rx="1.2" fill="#fff" fill-opacity="0.55" />
           </svg>
-          Sports Forecaster
+          My Hub
         </a>
         <nav class="sport-menu" id="switch" aria-label="Sports"></nav>
       </div>
@@ -32,13 +35,16 @@
 
     <main class="main">
       <p class="intro muted">
-        Win chances, predicted scores, spreads and totals for every game, each sport from its own
-        forecaster. Follow your teams here; open a sport for everything else.
+        A home base for what I keep track of. Right now that's sports: win chances, predicted
+        scores, spreads and totals for every game, each sport from its own forecaster. More will
+        go here over time.
       </p>
+
+      <h2 class="group-title" id="sports-title">Sports</h2>
 
       <section aria-labelledby="mine-title">
         <div class="section-head">
-          <h2 id="mine-title">My teams</h2>
+          <h3 class="group-section" id="mine-title">My teams</h3>
           <div class="head-buttons">
             <button type="button" class="button" id="share-teams" aria-controls="share" aria-expanded="false" hidden>Share</button>
             <button type="button" class="button" id="edit-teams" aria-controls="picker" aria-expanded="false">Pick teams</button>
@@ -51,12 +57,12 @@
       </section>
 
       <section aria-labelledby="today-title">
-        <h2 id="today-title">Today</h2>
+        <h3 class="group-section" id="today-title">Today</h3>
         <div id="today" class="today"></div>
       </section>
 
       <section aria-labelledby="leagues-title">
-        <h2 id="leagues-title">Around the leagues</h2>
+        <h3 class="group-section" id="leagues-title">Around the leagues</h3>
         <div id="leagues" class="cards"></div>
       </section>
     </main>
@@ -68,6 +74,7 @@
     </footer>
     <noscript><p class="main">This page needs JavaScript. The forecasters:
       <a href="https://keepas3.github.io/NBA-Predictor/">NBA</a> ·
-      <a href="https://keepas3.github.io/NFL-Predictor/">NFL</a></p></noscript>
+      <a href="https://keepas3.github.io/NFL-Predictor/">NFL</a> ·
+      <a href="https://keepas3.github.io/MLB-Predictor/">MLB</a></p></noscript>
   </body>
 </html>

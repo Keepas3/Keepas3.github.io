@@ -1,4 +1,5 @@
-// Sports Forecaster hub: your teams across every sport, today's games, and a card per league.
+// My Hub: a personal home page. Sports is the first section: my teams across every sport, today's
+// games, and a card per league.
 //
 // Each forecaster is its own site and repository; this page only reads the static JSON each one
 // publishes under <site>/data/ (GitHub Pages lets any page read it): meta.json (the teams),
@@ -37,7 +38,7 @@ const SPORTS = [
     espn: "baseball/mlb",
     label: "MLB",
     name: "MLB Forecaster",
-    url: null, // not live yet
+    url: "https://keepas3.github.io/MLB-Predictor/",
     logos: "mlb",
     units: "runs per game",
     blurb: "Baseball, with the starting pitchers in the forecast.",
@@ -333,7 +334,7 @@ function renderShare(panel) {
   const buttons = [copy];
   if (navigator.share) {
     const send = el("button", { type: "button", class: "button" }, "Send…");
-    send.addEventListener("click", () => navigator.share({ title: "My teams · Sports Forecaster", url }).catch(() => {}));
+    send.addEventListener("click", () => navigator.share({ title: "My teams · My Hub", url }).catch(() => {}));
     buttons.push(send);
   }
   panel.replaceChildren(
@@ -344,14 +345,21 @@ function renderShare(panel) {
 
 // ---- the sport menu: this page is Home; each sport opens its own forecaster ----
 
+// The menu's groups. Sports is the first; to link something else from the hub, add a group here:
+// { title, links: [{ label, detail, url }] }. A link without a url shows as "Coming soon".
+const MENU_GROUPS = [{ title: "Sports", links: SPORTS.map((s) => ({ label: s.label, detail: s.name, url: s.url })) }];
+
 function renderSwitch() {
   const nav = document.getElementById("switch");
   const entry = (name, detail) => [el("span", { class: "sport-menu-name", text: name }), el("span", { class: "sport-menu-detail", text: detail })];
   const list = el("ul", { class: "sport-menu-list", id: "sport-menu-list", hidden: "" },
-    el("li", {}, el("a", { href: "./", class: "active", "aria-current": "page" }, entry("Home", "All sports"))),
-    SPORTS.map((s) => el("li", {}, s.url
-      ? el("a", { href: s.url }, entry(s.label, s.name))
-      : el("span", { class: "sport-menu-soon", "aria-disabled": "true" }, entry(s.label, "Coming soon")))));
+    el("li", {}, el("a", { href: "./", class: "active", "aria-current": "page" }, entry("Home", "This page"))),
+    MENU_GROUPS.flatMap((g) => [
+      el("li", { class: "sport-menu-group", role: "presentation", text: g.title }),
+      ...g.links.map((l) => el("li", {}, l.url
+        ? el("a", { href: l.url }, entry(l.label, l.detail))
+        : el("span", { class: "sport-menu-soon", "aria-disabled": "true" }, entry(l.label, "Coming soon")))),
+    ]));
   const button = el("button", { type: "button", class: "sport-menu-button", "aria-expanded": "false", "aria-controls": "sport-menu-list" },
     "Home", el("span", { class: "chev", "aria-hidden": "true", text: "▾" }));
   const links = () => [...list.querySelectorAll("a")];
