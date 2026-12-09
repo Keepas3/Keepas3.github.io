@@ -337,14 +337,51 @@ function renderShare(panel) {
   );
 }
 
-// ---- the sport switcher (same look as in each forecaster) ----
+// ---- the sport menu: this page is Home; each sport opens its own forecaster ----
 
 function renderSwitch() {
   const nav = document.getElementById("switch");
-  nav.append(el("span", { class: "active", "aria-current": "page", text: "All" }));
-  for (const s of SPORTS) {
-    if (s.url) nav.append(el("a", { href: s.url, title: s.name, text: s.label }));
-  }
+  const entry = (name, detail) => [el("span", { class: "sport-menu-name", text: name }), el("span", { class: "sport-menu-detail", text: detail })];
+  const list = el("ul", { class: "sport-menu-list", id: "sport-menu-list", hidden: "" },
+    el("li", {}, el("a", { href: "./", class: "active", "aria-current": "page" }, entry("Home", "All sports"))),
+    SPORTS.map((s) => el("li", {}, s.url
+      ? el("a", { href: s.url }, entry(s.label, s.name))
+      : el("span", { class: "sport-menu-soon", "aria-disabled": "true" }, entry(s.label, "Coming soon")))));
+  const button = el("button", { type: "button", class: "sport-menu-button", "aria-expanded": "false", "aria-controls": "sport-menu-list" },
+    "Home", el("span", { class: "chev", "aria-hidden": "true", text: "▾" }));
+  const links = () => [...list.querySelectorAll("a")];
+  const setOpen = (open) => {
+    list.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  };
+  button.addEventListener("click", () => setOpen(list.hidden));
+  button.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(true);
+      links()[0]?.focus();
+    }
+  });
+  list.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const all = links();
+    const i = all.indexOf(document.activeElement);
+    all[(i + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length]?.focus();
+  });
+  nav.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !list.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  nav.addEventListener("focusout", (e) => {
+    if (!nav.contains(e.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target)) setOpen(false);
+  });
+  nav.append(button, list);
 }
 
 // ---- my teams: the picker ----
