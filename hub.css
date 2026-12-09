@@ -1,4 +1,5 @@
-/* The same palette and type as the forecasters, light or dark with the system. */
+/* The same palette and type as the forecasters: light or dark with the system, unless the
+   theme button picked the other (hub.js sets data-theme on <html>). */
 :root {
   color-scheme: light;
   --surface-0: #f6f6f4;
@@ -20,8 +21,22 @@
   color: var(--text-primary);
   background: var(--surface-0);
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #111111;
+  --surface-1: #191919;
+  --border: #2e2e2e;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --pts-win: #3fcf5a;
+  --pts-lose: #f06a6b;
+  --warning: #fbb315;
+  --series-1: #338ced;
+  --accent: #fb923c;
+  --axis: #555555;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --surface-0: #111111;
     --surface-1: #191919;
@@ -65,6 +80,10 @@ h3 { font-size: 1rem; margin: 0 0 0.4rem; }
 .sport-menu-name { font-weight: 600; }
 .sport-menu-detail { font-size: 0.8rem; color: var(--text-secondary); }
 @media (prefers-reduced-motion: reduce) { .sport-menu-button .chev { transition: none; } }
+.theme-toggle { flex: none; margin-left: -0.5rem; display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.theme-toggle:hover { background: var(--surface-0); }
+.theme-toggle svg { display: block; }
+.theme-toggle:focus-visible, .sport-menu-button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
 
 .main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.2rem 1rem 2rem; flex: 1; }
 .intro { max-width: 680px; margin: 0.2rem 0 0; }

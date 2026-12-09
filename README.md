@@ -14,6 +14,9 @@ The home page above the forecasters, served at https://keepas3.github.io/.
   the address bar once read.
 - **Today.** Every sport's games today with the forecast, live scores from ESPN while they're on,
   and your teams' games starred.
+- **Sports menu and theme.** "Home ▾" in the top bar opens each sport's forecaster. The moon
+  or sun button beside it switches between light and dark (it follows the system until you
+  pick the other, and the choice is saved in this browser).
 - **Around the leagues.** A card per forecaster: the top five power ratings, how the locked
   forecasts have done this season, links into the site, and its archive of past seasons.
 

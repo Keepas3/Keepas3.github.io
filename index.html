@@ -6,6 +6,13 @@
     <title>Sports Forecaster</title>
     <meta name="description" content="Your teams across the NBA and NFL: next games with win chances, form, ratings and injuries, plus today's games and every forecaster." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // The theme this browser picked (hub.js has the button), set before the page paints.
+      try {
+        const theme = localStorage.getItem("sports-forecaster:theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <link rel="stylesheet" href="hub.css" />
     <script src="hub.js" defer></script>
   </head>

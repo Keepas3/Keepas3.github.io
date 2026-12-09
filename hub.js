@@ -94,12 +94,17 @@ function svgEl(tag, attrs = {}) {
   return e;
 }
 
+// ESPN draws each logo for light and for dark backgrounds; the theme button swaps them (refreshLogos).
+function logoSrc(img) {
+  const { league, abbr, px } = img.dataset;
+  return `https://a.espncdn.com/combiner/i?img=/i/teamlogos/${league}/${isDark() ? "500-dark" : "500"}/${abbr}.png&w=${px}&h=${px}`;
+}
+
 function logo(league, abbr, size = 20) {
-  const px = size > 32 ? 160 : 64;
-  const src = (dir) => `https://a.espncdn.com/combiner/i?img=/i/teamlogos/${league}/${dir}/${abbr.toLowerCase()}.png&w=${px}&h=${px}`;
-  const img = el("img", { src: src("500"), width: size, height: size, alt: "", loading: "lazy" });
-  const pic = el("picture", { class: "logo", style: `width:${size}px;height:${size}px` },
-    el("source", { media: "(prefers-color-scheme: dark)", srcset: src("500-dark") }), img);
+  const img = el("img", { width: size, height: size, alt: "", loading: "lazy",
+    "data-league": league, "data-abbr": abbr.toLowerCase(), "data-px": size > 32 ? 160 : 64 });
+  img.src = logoSrc(img);
+  const pic = el("picture", { class: "logo", style: `width:${size}px;height:${size}px` }, img);
   img.addEventListener("error", () => pic.replaceWith(el("span", { class: "logo logo-dot" })));
   return pic;
 }
@@ -382,6 +387,68 @@ function renderSwitch() {
     if (!nav.contains(e.target)) setOpen(false);
   });
   nav.append(button, list);
+}
+
+// ---- light or dark: the system's, unless this browser picked the other ----
+
+const THEME_KEY = "sports-forecaster:theme";
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const systemTheme = () => (darkQuery.matches ? "dark" : "light");
+function isDark() {
+  return (document.documentElement.dataset.theme ?? systemTheme()) === "dark";
+}
+
+function refreshLogos() {
+  for (const img of document.querySelectorAll("img[data-abbr]")) img.src = logoSrc(img);
+}
+
+function themeIcon(dark) {
+  const svg = svgEl("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor",
+    "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" });
+  if (dark) {
+    // a sun: the way back to light
+    svg.append(svgEl("circle", { cx: 12, cy: 12, r: 4 }));
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const at = (r) => [12 + r * Math.cos(a), 12 + r * Math.sin(a)].map((v) => v.toFixed(2));
+      const [x1, y1] = at(7);
+      const [x2, y2] = at(9.5);
+      svg.append(svgEl("line", { x1, y1, x2, y2 }));
+    }
+  } else {
+    svg.append(svgEl("path", { d: "M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" })); // a moon
+  }
+  return svg;
+}
+
+function renderThemeToggle() {
+  const button = el("button", { type: "button", class: "theme-toggle", "aria-label": "Dark mode" });
+  const draw = () => {
+    const dark = isDark();
+    button.replaceChildren(themeIcon(dark));
+    button.setAttribute("aria-pressed", String(dark));
+    button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  };
+  button.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    // picking the system's own theme goes back to following the system
+    if (next === systemTheme()) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
+    try {
+      if (next === systemTheme()) localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // private browsing: the choice lasts for this page view only
+    }
+    draw();
+    refreshLogos();
+  });
+  darkQuery.addEventListener("change", () => {
+    draw();
+    refreshLogos();
+  });
+  document.getElementById("switch").after(button);
+  draw();
 }
 
 // ---- my teams: the picker ----
@@ -773,6 +840,7 @@ async function renderLeague(sport, card) {
 
 function main() {
   renderSwitch();
+  renderThemeToggle();
   document.getElementById("edit-teams").addEventListener("click", () => setEditing(!editing));
   document.getElementById("share-teams").addEventListener("click", () => setSharing(!sharing));
 
