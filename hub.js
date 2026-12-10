@@ -835,12 +835,15 @@ async function renderLeague(sport, card) {
   if (seasons.status === "fulfilled" && seasons.value.seasons?.length) {
     const list = seasons.value.seasons.slice().sort((a, b) => b.season - a.season);
     const current = seasons.value.current;
+    // "Past seasons…" labels the closed list but isn't one of its choices
     const select = el("select", { "aria-label": `${sport.name}: open a past season` },
-      el("option", { value: "", text: "Past seasons…" }),
+      el("option", { value: "", text: "Past seasons…", disabled: "", selected: "", hidden: "" }),
       list.filter((s) => s.season !== current).map((s) => el("option", { value: String(s.season), text: s.label })));
     select.addEventListener("change", () => {
       if (select.value) location.href = `${sport.url}#/?season=${select.value}`;
     });
+    // coming back to this page (the back button) shows the label again, so the same season can be picked twice
+    addEventListener("pageshow", () => { select.value = ""; });
     const oldest = list[list.length - 1].label;
     card.append(el("p", { class: "archive small" }, el("span", { class: "muted", text: `Archive back to ${oldest}` }), select));
   }
