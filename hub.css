@@ -132,7 +132,11 @@ h3 { font-size: 1rem; margin: 0 0 0.4rem; }
 .links a { color: var(--text-secondary); text-decoration: none; }
 .links a:hover { color: var(--text-primary); text-decoration: underline; }
 .archive { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: auto !important; padding-top: 0.5rem; }
-.archive select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.6rem; cursor: pointer; }
+/* the season list: its own colours, so the browser's open list follows the theme too (a see-through
+   select opens a white list) */
+.archive select { font: inherit; color: var(--text-primary); background-color: var(--surface-1); border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.archive select:hover { border-color: var(--text-secondary); }
+.archive select option { color: var(--text-primary); background-color: var(--surface-1); }
 
 @media (max-width: 640px) {
   .game { grid-template-columns: 3.8rem 1fr auto; gap: 0.4rem; }
