@@ -334,7 +334,7 @@ function renderShare(panel) {
   const buttons = [copy];
   if (navigator.share) {
     const send = el("button", { type: "button", class: "button" }, "Send…");
-    send.addEventListener("click", () => navigator.share({ title: "My teams · My Hub", url }).catch(() => {}));
+    send.addEventListener("click", () => navigator.share({ title: "My teams · Sports Hub", url }).catch(() => {}));
     buttons.push(send);
   }
   panel.replaceChildren(

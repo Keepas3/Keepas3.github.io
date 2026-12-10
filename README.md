@@ -1,8 +1,6 @@
-# My Hub
+# Sports Hub
 
-A personal home page, served at https://keepas3.github.io/. Sports is its first section; the
-"Home ▾" menu in the top bar lists where it can go (the menu's groups are `MENU_GROUPS` in
-`hub.js`), and the moon or sun button beside it switches between light and dark.
+A personal home page, served at https://keepas3.github.io/. Shows the sports I follow.
 
 - **My teams.** Follow a team or two from each sport ("Pick teams"). Each gets a card with its
   record and standing, power rank and ratings, its rating through the season, the next game with
@@ -46,23 +44,3 @@ publishes, so every forecaster must keep publishing these files in the same shap
 GitHub Pages allows those reads from any page. Live scores come from ESPN's public scoreboard,
 as on the forecasters.
 
-## Adding a sport
-
-1. Add it to `SPORTS` in `hub.js` (set `url` once its site is live; `espn` is its ESPN API path,
-   such as `baseball/mlb`).
-2. Add it to `SPORTS` in each forecaster's `web/src/sports.ts`, the sport switcher in their top bars.
-
-## Testing locally
-
-```powershell
-python -m http.server 5176 --bind 127.0.0.1
-```
-
-Then open http://localhost:5176. To point a sport at a local dev server instead of its live
-site, add it to the address: `http://localhost:5176/?nfl=http://localhost:5174/`.
-
-## Publishing
-
-1. Create a **public** repository named exactly `Keepas3.github.io`.
-2. Push this folder to it.
-3. *Settings → Pages → Build and deployment → Source: Deploy from a branch*, branch `main`, folder `/ (root)`.
